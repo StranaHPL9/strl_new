@@ -1,0 +1,124 @@
+/* Permanent header logo size, and a slightly smaller hero
+   mission statement. This is not seasonal and must not be tied
+   to the Christmas auto-hide on 11 January 2027.
+
+   The desktop wordmark was 185px wide (~90px tall) in a 100px nav.
+   It is now 296px wide (1.6x) in a taller nav, slightly reduced to
+   270px between 992px and 1210px so the nav links stay on one line.
+   On phones the mobile logo goes from 70px/60px tall to 108px/96px.
+
+   The mission statement ("Engineering your vision into reality") is
+   about 25% smaller than before (84px → 63px on desktop, and the
+   same ratio at the tablet and phone breakpoints) so the logo reads
+   as the dominant brand element.
+
+   Optional: update the desktop <img> to width="296"
+   sizes="(max-width: 1210px) 270px, 296px" so srcset picks a sharper file.
+*/
+
+:root {
+  --sx-nav-h: 168px;
+  --sx-logo-desk: 296px;
+}
+
+.nav {
+  height: var(--sx-nav-h);
+}
+
+.section_header {
+  padding-top: var(--sx-nav-h);
+}
+
+.nav .w-nav-brand {
+  flex: none;
+}
+
+.nav .w-nav-brand img.image_desktop {
+  width: var(--sx-logo-desk);
+  min-width: var(--sx-logo-desk);
+  max-width: none;
+  height: auto;
+}
+
+.hero-wrapper .text-heading.text-light.text-center.text-hero1.sx-tagline {
+  font-size: 63px;
+  line-height: 1.08;
+}
+
+.hero-wrapper .sx-hero-sub.sx-hero-intro {
+  margin-top: 24px;
+}
+
+@media screen and (min-width: 992px) and (max-width: 1210px) {
+  :root {
+    --sx-logo-desk: 270px;
+  }
+
+  .nav .nav-link.w-nav-link {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .hero-wrapper .text-heading.text-light.text-center.text-hero1.sx-tagline {
+    font-size: 48px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  :root {
+    --sx-nav-h: 124px;
+  }
+
+  .hero-wrapper .text-heading.text-light.text-center.text-hero1.sx-tagline {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  .nav {
+    height: var(--sx-nav-h);
+  }
+
+  .section_header {
+    padding-top: var(--sx-nav-h);
+  }
+
+  .image_mobile {
+    height: 108px;
+    display: block;
+  }
+
+  .hero-wrapper.margin-top-175.margin-bottom-175 {
+    margin-top: 0;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  :root {
+    --sx-nav-h: 116px;
+  }
+
+  .nav {
+    height: var(--sx-nav-h);
+  }
+
+  .section_header {
+    padding-top: var(--sx-nav-h);
+  }
+
+  .image_mobile {
+    height: 96px;
+    display: block;
+  }
+
+  .hero-wrapper.margin-top-175.margin-bottom-175 {
+    height: auto;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .hero-wrapper .text-heading.text-light.text-center.text-hero1.sx-tagline {
+    font-size: 35px;
+  }
+}

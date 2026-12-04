@@ -32,6 +32,7 @@
     <meta name="msvalidate.01" content="7A5A408FAA802A0A236FCC4D207BAD30" />
     <link href="css/stranahpl2.webflow.shared.694fe512b.css" rel="stylesheet" type="text/css" />
     <link href="css/site-improvements.css" rel="stylesheet" type="text/css" />
+    <link href="css/logo-size.css" rel="stylesheet" type="text/css" />
 
     <script type="application/ld+json">
 {
@@ -397,10 +398,255 @@
 </head>
 
 <body class="body">
+<!--
+  StranaHPL Christmas additions
+  Paste this whole block immediately after the opening <body> tag,
+  before the existing .nav header, on the home page (index.html).
+
+  Asset required:
+    images/xmas-garland-strip.png   (garland under the closure notice)
+
+  No other new image files are required. The Santa hat is an inline
+  SVG injected by the script below.
+
+  This block includes:
+    1. Christmas closure banner (ivory bar + garland)
+    2. A small Santa hat on the letter S of the company logo in the nav
+
+  All of the above hide automatically from 11 January 2027
+  (Australia/Brisbane), and the hat is removed.
+
+  NOT included here (separate, permanent, does not auto-hide):
+    The larger company logo in the header. See logo-size-snippet.html.
+    The hat is positioned as a percentage of the logo, so it scales
+    with that change.
+-->
+<style id="xmas-closure-banner-styles">
+  #xmas-closure-banner {
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1001;
+    background: #fffefb;
+    color: #1c1915;
+    font-family: "Cera Pro", Inter, Arial, sans-serif;
+    text-align: center;
+    border-bottom: 1px solid rgba(112, 81, 31, 0.18);
+  }
+
+  #xmas-closure-banner .xmas-banner-inner {
+    box-sizing: border-box;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 1.05rem 1.5rem 0.7rem;
+  }
+
+  #xmas-closure-banner .xmas-banner-text {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    color: #1c1915;
+  }
+
+  #xmas-closure-banner .xmas-banner-garland {
+    display: block;
+    width: 100%;
+    height: 64px;
+    object-fit: cover;
+    object-position: center 48%;
+    pointer-events: none;
+  }
+
+  body.has-xmas-banner .nav {
+    top: var(--xmas-banner-h, 0px);
+    z-index: 1000;
+  }
+
+  body.has-xmas-banner .section_header {
+    height: calc(100vh - var(--xmas-banner-full-h, 0px));
+    overflow: visible;
+    padding-top: var(--sx-nav-h, 168px);
+  }
+
+  body.has-xmas-banner .nav,
+  body.has-xmas-banner .nav .container-large,
+  body.has-xmas-banner .w-nav-brand,
+  body.has-xmas-banner .hero-wrapper {
+    overflow: visible;
+  }
+
+  /* Santa hat — nav logo (positioned over the S in the raster wordmark) */
+  .xmas-logo-hat {
+    pointer-events: none;
+    overflow: visible !important;
+    z-index: 3;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+  }
+
+  .xmas-logo-hat-nav {
+    position: absolute;
+    left: 8.15%;
+    top: 26.4%;
+    width: 16.8%;
+    height: auto;
+    transform: translate(-42%, -74%);
+  }
+
+  @media screen and (max-width: 767px) {
+    body.has-xmas-banner .hero-wrapper.margin-top-175.margin-bottom-175 {
+      height: auto;
+      min-height: 0;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .xmas-logo-hat-nav {
+      width: 17.5%;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    #xmas-closure-banner .xmas-banner-inner {
+      padding: 0.85rem 1rem 0.55rem;
+    }
+
+    #xmas-closure-banner .xmas-banner-text {
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    #xmas-closure-banner .xmas-banner-garland {
+      height: 44px;
+    }
+  }
+</style>
+
+<div id="xmas-closure-banner" role="region" aria-label="Holiday closure notice">
+  <div class="xmas-banner-inner">
+    <p class="xmas-banner-text">Merry Christmas from StranaHPL. Thank you for your support in 2026. Our office will be closed from Wednesday 23 December 2026 and will reopen on Monday 11 January 2027. We wish you a Merry Christmas and a happy New Year.</p>
+  </div>
+  <img class="xmas-banner-garland" src="images/xmas-garland-strip.png" alt="" width="1280" height="169">
+</div>
+
+<script>
+(function () {
+  var END = '2027-01-11';
+  var banner = document.getElementById('xmas-closure-banner');
+
+  function brisbaneDate() {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Australia/Brisbane',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+  }
+
+  function hatSvg(prefix) {
+    return (
+      '<svg class="xmas-logo-hat xmas-logo-hat-' + prefix + '" viewBox="0 0 120 110" aria-hidden="true" focusable="false">' +
+        '<defs>' +
+          '<linearGradient id="' + prefix + 'HatRed" x1="20%" y1="0%" x2="80%" y2="100%">' +
+            '<stop offset="0%" stop-color="#e85a5a"/>' +
+            '<stop offset="42%" stop-color="#d4222b"/>' +
+            '<stop offset="100%" stop-color="#8e1218"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + prefix + 'HatFur" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="55%" stop-color="#f4efe6"/>' +
+            '<stop offset="100%" stop-color="#d9d0c2"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + prefix + 'HatPom" cx="36%" cy="30%" r="70%">' +
+            '<stop offset="0%" stop-color="#ffffff"/>' +
+            '<stop offset="65%" stop-color="#f3eee5"/>' +
+            '<stop offset="100%" stop-color="#cfc6b8"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<g transform="rotate(-26 60 82)">' +
+          '<ellipse cx="60" cy="91" rx="38" ry="7" fill="#000" opacity="0.22"/>' +
+          '<path fill="url(#' + prefix + 'HatRed)" d="M24 80 C22 58 28 38 46 22 C58 12 86 8 96 22 C104 34 88 40 76 44 C62 49 92 64 94 80 Z"/>' +
+          '<path fill="#fff" opacity="0.18" d="M32 78 C28 55 38 32 52 24 C44 40 40 60 46 78 Z"/>' +
+          '<ellipse cx="60" cy="82" rx="40" ry="14" fill="url(#' + prefix + 'HatFur)"/>' +
+          '<ellipse cx="36" cy="82" rx="11" ry="11" fill="#fff" opacity="0.85"/>' +
+          '<ellipse cx="60" cy="79" rx="14" ry="12" fill="#fff" opacity="0.7"/>' +
+          '<ellipse cx="84" cy="82" rx="11" ry="11" fill="#fff" opacity="0.85"/>' +
+          '<circle cx="98" cy="20" r="13" fill="url(#' + prefix + 'HatPom)"/>' +
+          '<circle cx="93" cy="16" r="4.5" fill="#fff" opacity="0.75"/>' +
+        '</g>' +
+      '</svg>'
+    );
+  }
+
+
+  function clearOffset() {
+    document.body.classList.remove('has-xmas-banner');
+    document.documentElement.style.removeProperty('--xmas-banner-h');
+    document.documentElement.style.removeProperty('--xmas-banner-full-h');
+    var nav = document.querySelector('.nav');
+    if (nav) nav.style.top = '';
+  }
+
+  function removeHat() {
+    var hats = document.querySelectorAll('.xmas-logo-hat');
+    for (var i = 0; i < hats.length; i++) {
+      if (hats[i].parentNode) hats[i].parentNode.removeChild(hats[i]);
+    }
+  }
+
+  function injectHat() {
+    var brand = document.querySelector('.w-nav-brand');
+    if (brand && !brand.querySelector('.xmas-logo-hat-nav')) {
+      brand.insertAdjacentHTML('beforeend', hatSvg('nav'));
+    }
+  }
+
+  if (brisbaneDate() >= END) {
+    if (banner && banner.parentNode) banner.parentNode.removeChild(banner);
+    clearOffset();
+    removeHat();
+    return;
+  }
+
+  document.body.classList.add('has-xmas-banner');
+  injectHat();
+
+  function syncNav() {
+    if (!banner || !banner.isConnected) {
+      clearOffset();
+      return;
+    }
+    var nav = document.querySelector('.nav');
+    var full = Math.round(banner.offsetHeight);
+    document.documentElement.style.setProperty('--xmas-banner-full-h', full + 'px');
+    var bottom = Math.max(0, Math.round(banner.getBoundingClientRect().bottom));
+    document.documentElement.style.setProperty('--xmas-banner-h', bottom + 'px');
+    if (nav) nav.style.top = bottom + 'px';
+  }
+
+  function start() {
+    injectHat();
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+    if (typeof ResizeObserver !== 'undefined' && banner) {
+      new ResizeObserver(syncNav).observe(banner);
+    }
+  }
+
+  if (banner) syncNav();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
+</script>
+
     <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease"
         role="banner" class="nav w-nav">
         <div class="container-large"><a href="#home" class="w-nav-brand" aria-label="StranaHPL home"><img src="images/logo_new1.webp"
-                    width="185" sizes="185px"
+                    width="296" sizes="(max-width: 1210px) 270px, 296px"
                     alt="StranaHPL Consulting Engineers logo"
                     srcset="images/logo_new1-p-500.webp 500w, images/logo_new1-p-800.webp 800w, images/logo_new1-p-1080.webp 1080w, images/logo_new1-p-1600.webp 1600w, images/logo_new1.webp 1788w"
                     class="image_desktop" /><img src="images/logo_new1.webp" loading="lazy"
